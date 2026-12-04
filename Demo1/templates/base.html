@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Management System{% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="app-body">
+
+    {# ---------- Mobile top bar ---------- #}
+    <header class="app-topbar d-lg-none">
+        <button class="btn btn-icon" type="button" data-bs-toggle="offcanvas" data-bs-target="#appSidebar" aria-label="Menu">☰</button>
+        <a class="app-brand-sm" href="{% url 'home' %}"><span class="brand-mark">BBU</span> Student System</a>
+    </header>
+
+    {# ---------- Sidebar ---------- #}
+    <aside class="app-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="appSidebar">
+        <div class="offcanvas-header d-lg-none">
+            <span class="fw-bold text-white">Menu</span>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar"></button>
+        </div>
+        <div class="offcanvas-body sidebar-inner">
+            <a class="sidebar-brand" href="{% url 'home' %}">
+                <span class="brand-mark">BBU</span>
+                <span class="brand-text">Build Bright University<small>Student Information System</small></span>
+            </a>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-label">Menu</div>
+                <a class="side-link {% if request.path == '/' %}active{% endif %}" href="{% url 'home' %}"><span class="ico">🏠</span> Home</a>
+                {% if user.is_authenticated and not user.is_staff and user.student %}
+                    <a class="side-link {% if '/students/' in request.path %}active{% endif %}" href="{% url 'students:student_detail' user.student.pk %}"><span class="ico">👤</span> My Profile</a>
+                {% else %}
+                    <a class="side-link {% if '/students/' in request.path %}active{% endif %}" href="{% url 'students:student_list' %}"><span class="ico">🎓</span> Students</a>
+                {% endif %}
+                <a class="side-link {% if '/courses/' in request.path %}active{% endif %}" href="{% url 'courses:course_list' %}"><span class="ico">📖</span> Courses</a>
+                <a class="side-link {% if '/enrollments/' in request.path %}active{% endif %}" href="{% url 'enrollments:enrollment_list' %}"><span class="ico">📝</span> Enrollments</a>
+                {% if user.is_authenticated and user.student %}
+                    <a class="side-link" href="{% url 'enrollments:student_transcript' user.student.student_id %}"><span class="ico">📄</span> My Transcript</a>
+                {% endif %}
+                {% if user.is_authenticated and user.is_staff %}
+                    <div class="sidebar-label mt-3">Administration</div>
+                    <a class="side-link" href="/admin/"><span class="ico">⚙️</span> Admin Panel</a>
+                {% endif %}
+            </nav>
+
+            <div class="sidebar-user">
+                {% if user.is_authenticated %}
+                    <div class="user-chip">
+                        <span class="user-avatar">{{ user.username|slice:":1"|upper }}</span>
+                        <span class="user-meta">
+                            <strong>{{ user.username }}</strong>
+                            <small>{{ user.email|default:"No email" }}</small>
+                        </span>
+                    </div>
+                    <a class="btn btn-sm btn-side-outline w-100 mt-2" href="{% url 'logout' %}">Logout</a>
+                {% else %}
+                    <a class="btn btn-sm btn-gold w-100 fw-bold" href="{% url 'students:register' %}">Register</a>
+                    <a class="btn btn-sm btn-side-outline w-100 mt-2" href="{% url 'login' %}">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </aside>
+
+    {# ---------- Main content ---------- #}
+    <div class="app-main">
+        <main class="container page-container py-4 py-lg-5">
+            {% if messages %}
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+                {% for message in messages %}
+                    <div>{{ message }}</div>
+                {% endfor %}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="app-footer text-center py-4">
+            <p class="mb-0">© 2026 Build Bright University (BBU) · Student Information System</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
