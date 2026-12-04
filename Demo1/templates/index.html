@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Management System - BBU</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,'Kantumruy Pro',sans-serif;background:#f4f8f7;color:#1d2b28;line-height:1.7}
+.wrap{max-width:1000px;margin:0 auto;padding:32px 16px}
+.hero{background:linear-gradient(120deg,#0f3d36,#17695c 65%,#2a9484);color:#fff;border-radius:16px;padding:48px 32px}
+.kicker{color:#f1c75b;font-size:.8rem;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.5;margin:12px 0}
+.btn{display:inline-block;margin-top:20px;background:#f1c75b;color:#0f3d36;font-weight:700;text-decoration:none;padding:12px 24px;border-radius:8px}
+h2{margin:40px 0 16px;font-size:1.3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #dbe7e4;border-radius:12px;padding:20px}
+footer{text-align:center;color:#5d6f6b;font-size:.9rem;padding:24px 16px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker">BUILD BRIGHT UNIVERSITY · CAMBODIA</span>
+    <h1>អនាគតរបស់អ្នក ចាប់ផ្តើមពីការសិក្សា</h1>
+    <p>ប្រព័ន្ធព័ត៌មាននិស្សិត — គ្រប់គ្រងព័ត៌មាន ការសិក្សា និងការចុះឈ្មោះនៅកន្លែងតែមួយ។</p>
+    <a class="btn" href="#features">មើលលម្អិត</a>
+  </section>
+
+  <h2 id="features">មុខងារ (Features)</h2>
+  <div class="grid">
+    <div class="card"><h3>👥 និស្សិត</h3><p>គ្រប់គ្រងព័ត៌មាន និងប្រវត្តិរូបនិស្សិត។</p></div>
+    <div class="card"><h3>📖 វគ្គសិក្សា</h3><p>បង្កើត និងគ្រប់គ្រងវគ្គសិក្សា។</p></div>
+    <div class="card"><h3>✍️ ការចុះឈ្មោះ</h3><p>ចុះឈ្មោះ ដាក់ពិន្ទុ និងមើល Transcript។</p></div>
+    <div class="card"><h3>🔒 សិទ្ធិប្រើប្រាស់</h3><p>តួនាទី Admin, Teacher និង Student។</p></div>
+  </div>
+
+  <h2>បច្ចេកវិទ្យា (Built With)</h2>
+  <div class="card">Python · Django · Django REST Framework · Bootstrap 5</div>
+</main>
+<footer>© 2026 Build Bright University (BBU) · Student Information System</footer>
+</body>
+</html>
